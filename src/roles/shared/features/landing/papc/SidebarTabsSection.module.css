@@ -1,0 +1,75 @@
+.historySection {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1rem 3rem;
+  background: var(--card);
+}
+
+.menuList {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.menuItem {
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-container-low);
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.menuItem:hover { background: var(--accent); }
+.menuItem:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.active, .active:hover { background: var(--brand); color: var(--primary-foreground); font-weight: 600; }
+.historyContent { min-width: 0; overflow-anchor: none; }
+
+.mainHeading {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.mainHeading::after {
+  display: block;
+  content: "";
+  width: 4rem;
+  height: 3px;
+  margin-top: 0.65rem;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.histArticle { line-height: 1.9; }
+.histArticle p { margin: 0 0 1.1em; text-align: justify; text-indent: 2em; }
+.histArticle strong { color: var(--brand); }
+.histSubheading { margin: 1.5em 0 0.65em; font-size: 1.25rem; font-weight: 700; line-height: 1.45; }
+
+.dutiesList {
+  margin: 0 0 1.25rem;
+  padding-inline-start: 2rem;
+  list-style-type: thai;
+  line-height: 1.85;
+}
+
+.dutiesList li { margin-bottom: 0.6rem; }
+.dutiesList li::marker { content: "(" counter(list-item, thai) ") "; font-weight: 600; }
+
+@media (min-width: 640px) {
+  .historySection { padding-inline: 30px; }
+}
+
+@media (min-width: 768px) {
+  .historySection {
+    grid-template-columns: clamp(13rem, 22vw, 18rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+  .historyMenu { position: sticky; top: 4.75rem; }
+}
+
+@media (min-width: 1024px) {
+  .historySection { padding: 2.5rem 4rem 4rem; }
+}
